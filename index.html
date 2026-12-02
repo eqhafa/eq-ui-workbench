@@ -667,12 +667,38 @@ function build(entry,pc,depth,parent,override){
     n.kids.push(build(e,c,depth+1,n));
   }
   if(/LayoutBox$|^FinderBox$/.test(type)&&type!=='LayoutBox') layoutBox(n); // a plain LayoutBox keeps each piece at its own Location
+  if(type==='Screen') petBacking(n);
   return n;
 }
+/* Pet window (Dec 2026 patch): PetInfoBacking is defined with no height and the game stretches it at run time
+   behind the pet panels it clones into PIW_PetPanels. Reproduce that so the frame shows where it does in game. */
+function petBacking(n){
+  const sid=k=>getS(k.el,'ScreenID');
+  const bk=n.kids.find(k=>sid(k)==='PetInfoBacking'),box=n.kids.find(k=>sid(k)==='PetPanels');
+  if(!bk||!box||bk.r.h>4) return;
+  const ks=box.kids.length?box.kids:[box];
+  const top=Math.min(...ks.map(k=>k.r.y)),bot=Math.max(...ks.map(k=>k.r.y+k.r.h));
+  const dy=top-bk.r.y,h=Math.max(0,bot-top);
+  shift(bk,0,dy);
+  const grow=h-bk.r.h;
+  bk.r={...bk.r,h};bk.frameRect={...bk.frameRect,h:bk.frameRect.h+grow};bk.client={...bk.client,h:bk.client.h+grow};
+  bk.stretched=true;
+}
 function shift(n,dx,dy){n.r={...n.r,x:n.r.x+dx,y:n.r.y+dy};n.client={...n.client,x:n.client.x+dx,y:n.client.y+dy};if(n.title) n.title={...n.title,x:n.title.x+dx,y:n.title.y+dy};n.frameRect={...n.frameRect,x:n.frameRect.x+dx,y:n.frameRect.y+dy};for(const k of n.kids) shift(k,dx,dy)}
+function rebuildAt(n,i,R){const old=n.kids[i],gone=new Set(),walk=q=>{gone.add(q);q.kids.forEach(walk)};walk(old);
+  S.nodes=S.nodes.filter(q=>!gone.has(q));for(const q of gone) if(S.nodeByEl.get(q.el)===q) S.nodeByEl.delete(q.el);
+  n.kids[i]=build(old.entry,R,old.depth,n,R)}
 function layoutBox(n){
   const el=n.el,t=n.type,c=n.client,sp=N(el,'Spacing',5),pl=N(el,'PaddingLeft'),pt=N(el,'PaddingTop'),pr=N(el,'PaddingRight');
+  if(t==='HorizontalLayoutBox'||t==='VerticalLayoutBox'){ // pieces with no size of their own fill the box across, and the last one takes what is left along it
+    const hz=t==='HorizontalLayoutBox',pb=N(el,'PaddingBottom'),cw=c.w-pl-pr,ch=c.h-pt-pb,last=n.kids.length-1;
+    n.kids.forEach((k,i)=>{let w=k.r.w,h=k.r.h;
+      if(hz){if(!h) h=ch;if(!w&&i===last&&getS(el,'ResizeLast')!=='false') w=Math.max(0,cw-n.kids.slice(0,i).reduce((a,q)=>a+q.r.w+sp,0))}
+      else{if(!w) w=cw;if(!h&&i===last&&getS(el,'ResizeLast')!=='false') h=Math.max(0,ch-n.kids.slice(0,i).reduce((a,q)=>a+q.r.h+sp,0))}
+      if(w!==k.r.w||h!==k.r.h) rebuildAt(n,i,{x:k.r.x,y:k.r.y,w,h})})}
   let x=c.x+pl,y=c.y+pt,row=0;const hf=t!=='TileLayoutBox'||B(el,'HorizontalFirst'),ss=N(el,'SecondarySpacing',5);
+  if(B(el,'FirstPieceTemplate')&&n.kids.length){const f=n.kids[0].r; // later pieces take the first piece's size
+    for(const k of n.kids.slice(1)) if(!k.r.w&&!k.r.h){k.r={...k.r,w:f.w,h:f.h};k.client={...k.client,w:f.w,h:f.h};k.frameRect={...k.frameRect,w:f.w,h:f.h}}}
   for(const k of n.kids){
     k.laid=true;
     if(t==='HorizontalLayoutBox'){shift(k,x-k.r.x,y-k.r.y);x+=k.r.w+sp}
@@ -1430,6 +1456,8 @@ function screenFor(name){
   if(n&&n!=='99'){const v=variant(base,n);if(v&&v.entry) return v;if(v===undefined) return null}
   let e=S.items.size?item(base,'Screen'):null;if(!e&&base==='ChatContainerWindow') e=item('ChatWindow','Screen');return e?{entry:e,overlay:null,base}:null;
 }
+/* The skin's own section ([WorkbenchUI] etc.) records which display type each window uses. */
+function dtFor(name){const f=L.cur;if(!f) return 0;const v=parseInt(iget(f,skinName(),name),10);return v>0?v:0}
 function variant(base,n){ // EQUI_<Base><N>.xml holds an alternate design of the same window
   const key=base+'|'+n;if(S.variants.has(key)) return S.variants.get(key);
   if(!S.files.size) return null;
@@ -1515,7 +1543,7 @@ function windows(){const f=L.cur;if(!f) return [];
   const ws=f.order.filter(s=>s.keys.has('XPos')||s.keys.has('XRef')).map(s=>winInfo(f,s));
   const fams=new Map();for(const w of ws){if(!fams.has(w.fam)) fams.set(w.fam,[]);fams.get(w.fam).push(w)}
   for(const [b,m] of fams){if(m.length<2||!m.some(x=>x.dtype)){for(const x of m){x.members=[x];x.rep=true;x.fam=x.name}continue}
-    const rep=m.find(x=>x.state==='shown')||m.find(x=>x.name===b)||m[0];for(const x of m){x.members=m;x.rep=x===rep}}
+    const dt=dtFor(b),rep=m.find(x=>x.state==='shown')||(dt&&m.find(x=>x.dtype===dt))||m.find(x=>x.name===b)||m[0];for(const x of m){x.members=m;x.rep=x===rep}}
   return ws}
 function shownByDefault(w){return w.state==='shown'||/^(MainChat|Chat 1)$/.test(w.name)||(w.state==='demand'&&L.demand)||(w.state==='hidden'&&L.hidden)}
 function isVis(w){if(!w.rep) return false;const o=L.eye.get(w.fam);return o===undefined?shownByDefault(w):o}
@@ -2027,7 +2055,7 @@ document.addEventListener('keydown',e=>{if(!$('#ftue').classList.contains('open'
 $('#bGuide').onclick=()=>{switchApp('layout');ftueOpen()};
 (()=>{let seen=null;try{seen=localStorage.getItem(FTUE_KEY)}catch(e){}if(!seen) setTimeout(ftueOpen,300)})();
 
-window.__eq={renderLProps,visInsetArt,P,renderInsetDebug,screenFor,wdtOf,kid,getS,frameOf,frameDims,docOf,visInset,renderedInset,measureWin,L,openIni,switchApp,windows,toPx,fromPx,iniText,S,ingest,openEntry,item,buildText,dirtyDocs,edit,setPath,applyRect,undo,redo,zip,rebuild,draw,fit};
+window.__eq={openVariantInDesigner,renderLProps,visInsetArt,P,renderInsetDebug,screenFor,wdtOf,kid,getS,frameOf,frameDims,docOf,visInset,renderedInset,measureWin,L,openIni,switchApp,windows,toPx,fromPx,iniText,S,ingest,openEntry,item,buildText,dirtyDocs,edit,setPath,applyRect,undo,redo,zip,rebuild,draw,fit};
 resize();
 }
 </script>
