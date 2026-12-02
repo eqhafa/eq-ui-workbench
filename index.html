@@ -672,6 +672,8 @@ function build(entry,pc,depth,parent,override){
 }
 /* Pet window (Dec 2026 patch): PetInfoBacking is defined with no height and the game stretches it at run time
    behind the pet panels it clones into PIW_PetPanels. Reproduce that so the frame shows where it does in game. */
+/* The game paints the Dec 2026 pet window's health bars (PetRowGauge) in its own red, whatever FillTint says. */
+function gaugeTint(el){return getS(el,'ScreenID')==='PetRowGauge'?{r:200,g:40,b:40,a:255}:C(el,'FillTint')}
 function petBacking(n){
   const sid=k=>getS(k.el,'ScreenID');
   const bk=n.kids.find(k=>sid(k)==='PetInfoBacking'),box=n.kids.find(k=>sid(k)==='PetPanels');
@@ -777,7 +779,7 @@ function drawNode(n){
     case 'Button': case 'HotButton':{const a=buttonAnim(el);if(a) drawAnim(ctx,a,r.x,r.y,r.w,r.h);
       drawText(getS(el,'Text'),{x:r.x+N(el,'TextOffsetX'),y:r.y+N(el,'TextOffsetY'),w:r.w,h:r.h},{font,color:tc,center:B(el,'TextAlignCenter'),right:B(el,'TextAlignRight'),vcenter:B(el,'TextAlignVCenter'),nowrap:B(el,'NoWrap'),shadow});break}
     case 'Gauge':{const g=kid(el,'GaugeDrawTemplate');const bgA=g&&getS(g,'Background');const gh=nat(bgA).h||nat(g&&getS(g,'Fill')).h||8;const gy=r.y+N(el,'GaugeOffsetY',16);
-      if(g){drawAnim(ctx,bgA,r.x,gy,r.w,gh);drawAnim(ctx,getS(g,'Fill'),r.x,gy,r.w*.72,gh,C(el,'FillTint'));if(getS(g,'Lines')) drawAnim(ctx,getS(g,'Lines'),r.x,gy,r.w,gh);
+      if(g){drawAnim(ctx,bgA,r.x,gy,r.w,gh);drawAnim(ctx,getS(g,'Fill'),r.x,gy,r.w*.72,gh,gaugeTint(el));if(getS(g,'Lines')) drawAnim(ctx,getS(g,'Lines'),r.x,gy,r.w,gh);
         const L=nat(getS(g,'EndCapLeft')),R=nat(getS(g,'EndCapRight'));if(L.w) drawAnim(ctx,getS(g,'EndCapLeft'),r.x,gy,L.w,gh);if(R.w) drawAnim(ctx,getS(g,'EndCapRight'),r.x+r.w-R.w,gy,R.w,gh)}
       const t=textOf(el,type);drawText(t,{x:r.x+N(el,'TextOffsetX'),y:r.y+N(el,'TextOffsetY'),w:r.w,h:Math.max(14,r.h)},{font,color:tc,nowrap:true,shadow,dim:t.startsWith('#')});break}
     case 'InvSlot': drawAnim(ctx,getS(el,'Background'),r.x,r.y,r.w,r.h);break;
