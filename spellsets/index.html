@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EQ Spell Sets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool for one player, calm and exact
+   IDEA the in-game spell bar and spellbook: brass-rimmed gem sockets on dark stone
+   PICTURE the selected set drawn large as its row of 14 gem sockets, icons and names
+   COLOUR WorkbenchUI's stone #14161b, panels #1b1e25, brass #d6a849; light: pale stone with dark brass
+   TYPE Cinzel for names and titles, Inter for everything else
+   LAYOUT laptop: sets list | gem bar + set tools | spell picker; phone: gems, sets, picker stacked */
+:root{color-scheme:light dark;--bg:light-dark(#eceef1,#14161b);--panel:light-dark(#ffffff,#1b1e25);--panel2:light-dark(#f4f5f7,#22262f);--line:light-dark(#d5d9e0,#2e333e);--ink:light-dark(#16181d,#e8e6e1);--mute:light-dark(#5b6170,#9aa0ad);--brass:light-dark(#8c6c2c,#d6a849);--brass2:light-dark(#b48a35,#8c6c2c);--well:light-dark(#e3e6eb,#0f1115);--warn:light-dark(#a33a1c,#ff8a65);--ok:light-dark(#2f7d4f,#7fd19b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.cin{font-family:Cinzel,Georgia,serif;letter-spacing:-.01em}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:40px;cursor:pointer}
+button:hover{border-color:var(--brass2)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
+button.pri{background:var(--brass);color:light-dark(#fff,#14161b);border-color:var(--brass);font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+input,select{background:var(--well);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:16px;min-height:40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px max(2vw,16px);border-bottom:1px solid var(--line);background:var(--panel)}
+.top h1{margin:0;font-size:28px;color:var(--brass);flex:none}
+.top .src{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--mute);flex:1 1 260px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap}.pill.on{border-color:var(--brass2);color:var(--ink)}
+.top .act{display:flex;gap:8px;flex-wrap:wrap}
+.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+#msg{padding:8px max(2vw,16px);font-size:14px;color:var(--mute);min-height:20px}#msg.err{color:var(--warn)}
+</style>
+<header class="top">
+  <h1>Spell Sets</h1>
+  <div class="src" id="src"></div>
+  <div class="act">
+    <label class="file"><button type="button" class="pri" tabindex="-1">Open loadout files</button><input id="fLO" type="file" multiple accept=".ini" title="Your Name_server_LO#.ini files"></label>
+    <label class="file"><button type="button" tabindex="-1">Spellbook export</button><input id="fBook" type="file" multiple accept=".txt" title="Name_server-CLASS-Spellbook.txt from /outputfile spellbook (or your own spells_us.txt)"></label>
+    <label class="file"><button type="button" tabindex="-1">Spell icons</button><input id="fIcons" type="file" webkitdirectory multiple title="Your uifiles\default folder"></label>
+  </div>
+</header>
+<div id="msg" role="status"></div>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 max(2vw,16px) 10px}
+.tab{border-radius:6px 6px 0 0;border-bottom:2px solid transparent;background:none}.tab.on{border-bottom-color:var(--brass);color:var(--brass);font-weight:600}
+.tab .dot{color:var(--warn);margin-left:4px}
+.tabs .sp{flex:1}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr) 340px;gap:16px;padding:0 max(2vw,16px) 24px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.card h2{font-size:16px;margin:0;padding:12px 14px;border-bottom:1px solid var(--line);color:var(--brass)}
+@media(max-width:1100px){.wrap{grid-template-columns:210px minmax(0,1fr)}.pick{grid-column:1/-1}}
+@media(max-width:700px){.wrap{grid-template-columns:minmax(0,1fr)}.sets{order:2}.ed{order:1}.pick{order:3}}
+</style>
+<nav class="tabs" id="tabs"></nav>
+<main class="wrap">
+<style>
+.sets ol{list-style:none;margin:0;padding:6px;max-height:70vh;overflow:auto}
+.sets li button{width:100%;text-align:left;background:none;border:1px solid transparent;display:flex;gap:8px;align-items:center;min-height:38px;padding:6px 8px}
+.sets li button.on{background:var(--panel2);border-color:var(--brass2)}
+.sets .n{color:var(--mute);font-size:12px;width:22px;flex:none;text-align:right}
+.sets .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sets .new{margin:6px;width:calc(100% - 12px)}
+.sets .empty{padding:14px;color:var(--mute);font-size:14px}
+</style>
+<section class="card sets"><h2>Sets</h2><ol id="setList"></ol><button class="new" id="bNew" disabled>New set</button></section>
+
+<style>
+.ed .head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px}
+.ed .head input{flex:1 1 220px;font-family:Cinzel,Georgia,serif;font-size:20px;font-weight:700}
+.gems{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;padding:6px 14px 16px}
+@media(max-width:520px){.gems{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.gem{position:relative;background:var(--well);border:1px solid var(--line);border-radius:10px;padding:8px 6px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:118px;cursor:pointer;text-align:center}
+.gem.sel{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass) inset}
+.gem.over{border-style:dashed;border-color:var(--brass)}
+.gem .no{position:absolute;top:4px;left:7px;font-size:11px;color:var(--mute)}
+.gem .x{position:absolute;top:2px;right:2px;min-height:0;width:24px;height:24px;padding:0;border:0;background:none;color:var(--mute);font-size:16px;line-height:1}
+.gem .x:hover{color:var(--warn)}
+.ico{width:48px;height:48px;border-radius:50%;border:2px solid var(--brass2);background:var(--panel2) center/cover no-repeat;flex:none;display:grid;place-items:center;font:600 13px Inter,sans-serif;color:var(--mute)}
+.gem.empty .ico{border-style:dashed;border-color:var(--line)}
+.gem .gn{font-size:12.5px;line-height:1.25;hyphens:auto;overflow-wrap:break-word;word-break:normal}
+.gem .gl{font-size:11px;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 14px;align-items:center}
+.tools select{min-width:0}
+.note{padding:0 14px 14px;font-size:13px;color:var(--mute)}
+.start{padding:28px 22px}.start h2{border:0;padding:0 0 8px;font-size:22px}.start ol{margin:0;padding-left:20px}.start li{margin:6px 0}
+.start code{background:var(--well);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.save{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px;border-top:1px solid var(--line)}
+.save .warn{font-size:13px;color:var(--mute);flex:1 1 240px}
+#copyBox{display:none;padding:0 14px 14px}#copyBox textarea{width:100%;height:160px;background:var(--well);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:13px ui-monospace,monospace}
+</style>
+<section class="card ed" id="ed"></section>
+
+<style>
+.pick .f{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px}
+.pick .f #q{flex:1 1 100%}
+.lvl{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}.lvl input{width:5.5em}
+.hint{margin:0;padding:0 14px 8px;font-size:12.5px;color:var(--mute)}
+.gem.bad{border-color:var(--warn)}.gem.bad .gl{color:var(--warn)}
+.cls{display:flex;flex-wrap:wrap;gap:4px;padding:0 14px 10px}
+.cls button{min-height:30px;padding:2px 8px;font-size:12px;border-radius:999px}.cls button.on{background:var(--brass);border-color:var(--brass);color:light-dark(#fff,#14161b)}
+.plist{list-style:none;margin:0;padding:0 6px 6px;max-height:62vh;overflow:auto}
+.plist li{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;cursor:pointer}
+.plist li:hover,.plist li:focus-visible{background:var(--panel2);outline:none}
+.plist .ico{width:34px;height:34px;border-width:1px}
+.plist .pn{font-size:14px}.plist .pl{font-size:12px;color:var(--mute)}
+.plist .in{margin-left:auto;font-size:11px;color:var(--brass);white-space:nowrap}
+.pick .more{padding:8px 14px 14px;font-size:13px;color:var(--mute)}
+</style>
+<section class="card pick"><h2>Spells</h2>
+  <div class="f"><input id="q" type="search" placeholder="Search spells" autocomplete="off"><select id="scope"><option value="book">My spellbook</option><option value="all">All spells for these classes</option></select><label class="lvl" for="lvl">Level <input id="lvl" type="number" min="1" max="125" inputmode="numeric" placeholder="any"></label></div>
+  <p class="hint" id="hint"></p>
+  <div class="cls" id="cls"></div>
+  <ul class="plist" id="plist"></ul><div class="more" id="more"></div>
+</section>
+</main>
+
+<script>
+{
+const CL=['WAR','CLR','PAL','RNG','SHD','DRU','MNK','BRD','ROG','SHM','NEC','WIZ','MAG','ENC','BST','BER'];
+/* Warrior, Monk, Rogue and Berserker have no spells in Legends (only a few leftover regular-EverQuest entries) */
+const CS=CL.filter(c=>!['WAR','MNK','ROG','BER'].includes(c));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={dataSrc:'',sp:new Map(),byName:new Map(),book:[],bookIds:new Set(),sheets:[],iconUrl:new Map(),lo:[],cur:-1,set:0,gem:0,cls:new Set(CS),lvl:0,scope:'book',q:'',undo:[]};
+let downloads=null;
+const msg=(t,err)=>{const m=$('msg');m.textContent=t||'';m.className=err?'err':''};
+
+/* ---------- cache (one viewer's browser; optional) ---------- */
+const idb=()=>new Promise((res,rej)=>{try{const r=indexedDB.open('eq-spellsets',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+async function cPut(k,v){try{const d=await idb();await new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch(e){}}
+async function cGet(k){try{const d=await idb();return await new Promise(res=>{const r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>res(undefined)})}catch(e){return undefined}}
+
+/* ---------- spells_us.txt ---------- */
+function addSpell(id,name,lv,ic,ab){const o={id,n:name,lv,ic,ab:!!ab,min:Math.min(...lv)};S.sp.set(id,o);const k=name.toLowerCase();(S.byName.get(k)||S.byName.set(k,[]).get(k)).push(id)}
+async function readSpells(file){
+  msg('Reading '+file.name+' ('+(file.size/1048576).toFixed(1)+' MB)…');
+  const text=await file.text();S.sp.clear();S.byName.clear();
+  let p=0,n=0;const rows=[];
+  while(p<text.length){let e=text.indexOf('\n',p);if(e<0)e=text.length;const line=text.slice(p,e);p=e+1;
+    const f=line.split('^');if(f.length<77||!/^\d+$/.test(f[0]))continue;
+    const lv=[];for(let i=36;i<52;i++){const v=parseInt(f[i],10);lv.push(isNaN(v)?255:v)}
+    /* column 99 is non-zero for combat abilities (Rogue poisons, Disrupting Shot, Skull Bash…) that sit in the spellbook but are not memorised */
+    const id=+f[0],ic=parseInt(f[76],10)||0,ab=f[99]&&f[99]!=='0'?1:0;addSpell(id,f[1],lv,ic,ab);
+    if(Math.min(...lv)<254)rows.push([id,f[1],lv.join(','),ic,ab]);
+    if(++n%8000===0){msg('Reading spells… '+n.toLocaleString());await new Promise(r=>setTimeout(r))}}
+  /* only spells a class can use are kept for next time; ids outside them still show by number */
+  cPut('spells2',{rows,when:Date.now(),name:file.name,preferred:true});S.dataSrc='from your '+file.name;
+  return n;
+}
+/* spells.json ships beside this page (built from spells_us.txt by tools/build_spells.py) */
+const CS12=['CLR','PAL','RNG','SHD','DRU','BRD','SHM','NEC','WIZ','MAG','ENC','BST'];
+async function loadBundled(){try{const r=await fetch('spells.json',{cache:'no-cache'});if(!r.ok)return false;const d=await r.json();if(!d||!Array.isArray(d.spells))return false;
+  const cls=d.classes||CS12;S.sp.clear();S.byName.clear();
+  for(const [id,n,l,ic] of d.spells){const v=l.split(','),lv=CL.map(c=>{const k=cls.indexOf(c);return k<0||v[k]===''?255:+v[k]});addSpell(id,n,lv,ic,0)}
+  S.dataSrc='updated '+d.updated;return true}catch(e){return false}}
+function loadCachedSpells(c){S.sp.clear();S.byName.clear();for(const [id,n,l,ic,ab] of c.rows)addSpell(id,n,l.split(',').map(Number),ic,ab)}
+
+/* ---------- Spellbook export (level <TAB> name) ---------- */
+function resolve(name){const ids=S.byName.get(name.toLowerCase());if(!ids)return null;if(ids.length===1)return ids[0];
+  const used=new Set();for(const L of S.lo)for(const s of L.sets)for(const g of s.gems)if(g)used.add(g);
+  const u=ids.find(i=>used.has(i));if(u)return u;
+  let best=null;for(const i of ids){const o=S.sp.get(i);if(o.min<254&&(!best||o.min<best.min||(o.min===best.min&&i<best.id)))best=o}
+  return best?best.id:ids[0]}
+function readBook(text){const out=[];for(const l of text.split(/\r?\n/)){const t=l.indexOf('\t');if(t<0)continue;const name=l.slice(t+1).trim();if(name)out.push(name)}return out}
+function applyBook(names){S.book=names;S.bookIds=new Set(names.map(resolve).filter(x=>x!=null))}
+
+/* ---------- character loadout ini ---------- */
+function parseLO(fname,text){
+  const nl=text.includes('\r\n')?'\r\n':'\n',lines=text.split(/\r?\n/);
+  let a=lines.findIndex(l=>/^\[SpellLoadouts\]\s*$/i.test(l)),b=lines.length;
+  if(a>=0){for(let i=a+1;i<lines.length;i++)if(/^\[/.test(lines[i])){b=i;break}}
+  const sets=[];let max=0,gems=14;
+  if(a>=0)for(const l of lines.slice(a+1,b)){const m=/^SpellLoadout(\d+)\.(\w+?)(\d*)=(.*)$/.exec(l.trim());if(!m)continue;
+    const n=+m[1];max=Math.max(max,n);const s=sets[n-1]||(sets[n-1]={inuse:false,name:'',gems:[]});
+    if(m[2]==='inuse')s.inuse=m[4].trim()==='1';else if(m[2]==='name')s.name=m[4];else if(m[2]==='slot'&&m[3]){const k=+m[3];gems=Math.max(gems,k);const v=parseInt(m[4],10);s.gems[k-1]=v>0?v:0}}
+  max=Math.max(max,60);for(let i=0;i<max;i++){const s=sets[i]||(sets[i]={inuse:false,name:'',gems:[]});for(let k=0;k<gems;k++)s.gems[k]=s.gems[k]||0}
+  return {fname,text,nl,lines,a,b,sets,gems,dirty:false}
+}
+function sectionLines(L){const out=[];L.sets.forEach((s,i)=>{const n=i+1;out.push(`SpellLoadout${n}.inuse=${s.inuse?1:0}`);
+  if(s.inuse){out.push(`SpellLoadout${n}.name=${s.name.replace(/[\r\n]/g,' ')}`);s.gems.forEach((g,k)=>{if(g)out.push(`SpellLoadout${n}.slot${k+1}=${g}`)})}});return out}
+function buildLO(L){const sec=['[SpellLoadouts]',...sectionLines(L)];let lines;
+  if(L.a>=0)lines=[...L.lines.slice(0,L.a),...sec,...L.lines.slice(L.b)];
+  else{lines=L.lines.slice();while(lines.length&&lines[lines.length-1]==='')lines.pop();lines.push(...sec,'')}
+  return lines.join(L.nl)}
+
+/* ---------- spell icons: Spells01.tga … 40x40 cells, 6 x 6 per sheet ---------- */
+function decodeTGA(b){const idl=b[0],it=b[2],w=b[12]|b[13]<<8,h=b[14]|b[15]<<8,px=b[16]>>3,desc=b[17];if(b[1]||![2,10].includes(it)||px<3)return null;
+  const out=new Uint8ClampedArray(w*h*4),tot=w*h;let p=18+idl,i=0;const put=(k,o)=>{const q=k*4;out[q]=b[o+2];out[q+1]=b[o+1];out[q+2]=b[o];out[q+3]=px===4?b[o+3]:255};
+  if(it===2){for(;i<tot&&p+px<=b.length;i++,p+=px)put(i,p)}else while(i<tot&&p<b.length){const c=b[p++],n=(c&127)+1;if(c&128){for(let k=0;k<n&&i<tot;k++)put(i++,p);p+=px}else for(let k=0;k<n&&i<tot;k++,p+=px)put(i++,p)}
+  if(!(desc&32)){const r=w*4,t=new Uint8ClampedArray(r);for(let y=0;y<h>>1;y++){const a=y*r,z=(h-1-y)*r;t.set(out.subarray(a,a+r));out.copyWithin(a,z,z+r);out.set(t,z)}}
+  for(let q=3;q<out.length;q+=4)out[q]=255;return {w,h,data:out}}
+async function readSheet(file,idx){const d=decodeTGA(new Uint8Array(await file.arrayBuffer()));if(!d)return;const c=document.createElement('canvas');c.width=d.w;c.height=d.h;c.getContext('2d').putImageData(new ImageData(d.data,d.w,d.h),0,0);S.sheets[idx]=c}
+function icon(ic){if(S.iconUrl.has(ic))return S.iconUrl.get(ic);const sh=S.sheets[Math.floor(ic/36)];if(!sh)return '';const k=ic%36,c=document.createElement('canvas');c.width=c.height=40;
+  c.getContext('2d').drawImage(sh,(k%6)*40,Math.floor(k/6)*40,40,40,0,0,40,40);const u=c.toDataURL();S.iconUrl.set(ic,u);return u}
+const icoHtml=(o,cls='ico')=>{const u=o&&S.sheets.length?icon(o.ic):'';return u?`<span class="${cls}" style="background-image:url(${u})"></span>`:`<span class="${cls}">${o?esc((o.n.match(/\b[A-Z0-9]/g)||[o.n[0]]).join('').slice(0,2)):''}</span>`};
+const lvText=o=>CL.map((c,i)=>o.lv[i]<254&&S.cls.has(c)&&(!S.lvl||o.lv[i]<=S.lvl)?c+' '+o.lv[i]:'').filter(Boolean).join(' · ')||'no class selected can use this';
+const spName=id=>{const o=S.sp.get(id);return o?o.n:'Spell #'+id};
+
+/* ---------- loading ---------- */
+async function loadFiles(list){
+  const files=[...list];if(!files.length)return;
+  const pick=re=>files.filter(f=>re.test(f.name));
+  const rel=f=>(f.webkitRelativePath||f.name).replace(/\\/g,'/').toLowerCase();
+  const sp=pick(/^spells_us\.txt$/i)[0];
+  const books=pick(/-Spellbook\.txt$/i);
+  const los=pick(/_LO\d+\.ini$/i).filter(f=>!/^UI_/i.test(f.name));
+  let tga=pick(/^Spells\d+\.tga$/i);const def=tga.filter(f=>/uifiles\/default\//.test(rel(f)));if(def.length)tga=def;
+  if(!sp&&!books.length&&!los.length&&!tga.length){msg('None of those files are ones this page reads: Name_server_LO#.ini loadout files, a Name_server-CLASS-Spellbook.txt export, the uifiles\\default folder for icons, or spells_us.txt.',true);return}
+  try{
+    if(sp)await readSpells(sp);
+    if(los.length){const byChar={};for(const f of los){const L=parseLO(f.name,await f.text());const old=S.lo.findIndex(x=>x.fname===f.name);if(old>=0)S.lo[old]=L;else S.lo.push(L)}
+      S.lo.sort((x,y)=>x.fname.localeCompare(y.fname,undefined,{numeric:true}));S.cur=Math.max(0,S.lo.findIndex(x=>x.fname===los[0].name));S.set=firstUsed(S.lo[S.cur]);S.gem=0;S.undo=[];loadFilter()}
+    if(books.length){const names=new Set();for(const f of books)for(const n of readBook(await f.text()))names.add(n);applyBook([...names]);cPut('book',S.book)}
+    else if(S.book.length)applyBook(S.book);
+    if(tga.length){msg('Reading spell icons…');S.sheets=[];S.iconUrl.clear();const blobs={};
+      for(const f of tga){const i=parseInt(f.name.replace(/\D/g,''),10)-1;await readSheet(f,i);blobs[i]=f}
+      cPut('icons',blobs)}
+    const bits=[];if(sp)bits.push(S.sp.size.toLocaleString()+' spells');if(books.length)bits.push(S.book.length+' spellbook entries ('+S.bookIds.size+' matched)');if(los.length)bits.push(los.length+' loadout file'+(los.length>1?'s':''));if(tga.length)bits.push(tga.length+' icon sheets');
+    msg('Loaded '+bits.join(', ')+'.');
+  }catch(e){msg('Could not read those files: '+e.message,true)}
+  render();
+}
+const fKey=()=>S.lo[S.cur]?'eqss-f:'+S.lo[S.cur].fname.toLowerCase():'eqss-f:none';
+function saveFilter(){try{localStorage.setItem(fKey(),JSON.stringify({cls:[...S.cls],lvl:S.lvl}))}catch(_){}}
+function loadFilter(){let f=null;try{f=JSON.parse(localStorage.getItem(fKey())||'null')}catch(_){}
+  if(f){S.cls=new Set((f.cls||CS).filter(x=>CS.includes(x)));S.lvl=+f.lvl||0}else{S.cls=new Set(CS);S.lvl=0}
+  const i=$('lvl');if(i)i.value=S.lvl||''}
+/* best level among the chosen classes, or 255 if none of them can use it / it's above the chosen level */
+function usable(o){let m=255;CL.forEach((c,i)=>{if(S.cls.has(c)&&o.lv[i]<m)m=o.lv[i]});return m<254&&(!S.lvl||m<=S.lvl)?m:255}
+const firstUsed=L=>{const i=L?L.sets.findIndex(s=>s.inuse):-1;return i<0?0:i};
+
+/* ---------- editing ---------- */
+const L=()=>S.lo[S.cur];
+const curSet=()=>L()&&L().sets[S.set];
+function change(fn){const l=L();if(!l)return;S.undo.push({lo:S.cur,sets:JSON.stringify(l.sets),set:S.set});if(S.undo.length>100)S.undo.shift();fn(l);l.dirty=true;render()}
+function undo(){const u=S.undo.pop();if(!u)return;S.cur=u.lo;L().sets=JSON.parse(u.sets);S.set=u.set;L().dirty=true;render()}
+function putSpell(id,at){const s=curSet();if(!s)return;const k=at??S.gem;change(()=>{if(!s.inuse){s.inuse=true;s.name=s.name||'New set'}s.gems[k]=id});
+  const nxt=s.gems.findIndex((g,i)=>i>k&&!g);S.gem=nxt>=0?nxt:Math.min(k+1,s.gems.length-1);render()}
+
+/* ---------- render ---------- */
+function render(){renderSrc();renderTabs();renderSets();renderEd();renderPick()}
+function renderSrc(){const p=(on,t)=>`<span class="pill${on?' on':''}">${esc(t)}</span>`;
+  $('src').innerHTML=p(S.sp.size,S.sp.size?'Spells: '+S.sp.size.toLocaleString()+(S.dataSrc?' ('+S.dataSrc+')':''):'Spells: loading')+p(S.book.length,S.book.length?'Spellbook: '+S.book.length:'Spellbook: not loaded')+p(S.sheets.length,S.sheets.length?'Icons: on':'Icons: off')+p(S.lo.length,S.lo.length?'Loadouts: '+S.lo.length:'Loadouts: none')}
+function renderTabs(){const t=$('tabs');if(!S.lo.length){t.innerHTML='';return}
+  t.innerHTML=S.lo.map((l,i)=>`<button class="tab${i===S.cur?' on':''}" data-lo="${i}">${esc(l.fname.replace(/\.ini$/i,''))}${l.dirty?'<span class="dot" title="Unsaved changes">●</span>':''}</button>`).join('')+'<span class="sp"></span><button id="bUndo" '+(S.undo.length?'':'disabled')+'>Undo</button>'}
+function renderSets(){const ol=$('setList');const l=L();$('bNew').disabled=!l||!l.sets.some(s=>!s.inuse);
+  if(!l){ol.innerHTML='<li class="empty">Open a loadout file to see its spell sets.</li>';return}
+  const used=l.sets.map((s,i)=>[s,i]).filter(([s])=>s.inuse);
+  ol.innerHTML=used.length?used.map(([s,i])=>`<li><button data-set="${i}" class="${i===S.set?'on':''}"><span class="n">${i+1}</span><span class="nm cin">${esc(s.name||'(unnamed)')}</span></button></li>`).join(''):'<li class="empty">No saved sets in this loadout yet.</li>'}
+function renderEd(){const ed=$('ed'),l=L();setTimeout(()=>{const n=$('dataNote');if(n)n.textContent=S.dataSrc?' ('+S.dataSrc+')':''});
+  if(!l){ed.innerHTML=`<div class="start"><h2>Edit your spell sets outside the game</h2><ol>
+  <li>Camp out first. The game rewrites your loadout file when you camp, which would undo changes made while you're logged in.</li>
+  <li>Click <b>Open loadout files</b> and pick your <code>Name_server_LO#.ini</code> files from your EverQuest folder, for example <code>Hafa_halas_LO1.ini</code> to <code>LO5.ini</code>. Nothing leaves your computer.</li>
+  <li>Optional: <b>Spellbook export</b> narrows the spell list to spells you own (in game, <code>/outputfile spellbook</code> writes <code>Name_server-CLASS-Spellbook.txt</code>). <b>Spell icons</b> takes your <code>uifiles\\default</code> folder and shows the real gem icons. Both are remembered for next time.</li>
+  <li>The spell list comes with the page<span id="dataNote"></span>. Pick a set, click a gem, then click spells to fill it. Save downloads a zip with the updated loadout file and a backup of the original.</li></ol></div>`;return}
+  const s=curSet(),cnt=s.gems.filter(Boolean).length,others=S.lo.map((x,i)=>i).filter(i=>i!==S.cur);
+  ed.innerHTML=`<div class="head"><input id="setName" value="${esc(s.inuse?s.name:'')}" placeholder="${s.inuse?'Set name':'Empty slot – pick spells to start a set'}" maxlength="64" aria-label="Set name"><span class="pill">Slot ${S.set+1} · ${cnt} of ${s.gems.length} gems</span></div>
+  <div class="gems" id="gems">${s.gems.map((g,k)=>{const o=g?S.sp.get(g):null;const bad=o&&(S.lvl||S.cls.size<CS.length)&&usable(o)>=254;return `<div class="gem${g?'':' empty'}${bad?' bad':''}${k===S.gem?' sel':''}" title="${bad?'Not castable by the chosen classes at this level':''}" data-gem="${k}" draggable="${g?'true':'false'}" tabindex="0" role="button" aria-label="Gem ${k+1}: ${esc(g?spName(g):'empty')}"><span class="no">${k+1}</span>${g?`<button class="x" data-clear="${k}" aria-label="Clear gem ${k+1}">×</button>`:''}${icoHtml(o||(g?{n:spName(g),ic:-1}:null))}<span class="gn">${g?esc(spName(g)):'Empty'}</span>${o?`<span class="gl">${esc(bad?'Not usable':(()=>{const m=usable(o);return m<254?'Lv '+m:o.min<254?'Lv '+o.min:''})())}</span>`:''}</div>`}).join('')}</div>
+  <div class="tools"><button id="bDup" ${s.inuse&&l.sets.some(x=>!x.inuse)?'':'disabled'}>Duplicate</button><button id="bUp" ${S.set>0?'':'disabled'}>Move up</button><button id="bDown" ${S.set<l.sets.length-1?'':'disabled'}>Move down</button><button id="bClear" ${cnt?'':'disabled'}>Clear gems</button><button id="bDel" ${s.inuse?'':'disabled'}>Delete set</button>
+  ${others.length?`<select id="toLO" aria-label="Copy to loadout">${others.map(i=>`<option value="${i}">${esc(S.lo[i].fname.replace(/\.ini$/i,''))}</option>`).join('')}</select><button id="bCopy" ${s.inuse?'':'disabled'}>Copy to loadout</button>`:''}</div>
+  <p class="note">Drag gems to reorder them, or drag a spell from the list onto a gem. Empty gems are left out of the saved file.</p>
+  <div class="save"><span class="warn">Saving gives you a zip: the updated <b>${esc(l.fname)}</b> plus a <b>_backup_</b> copy of the file as you loaded it. Copy it into your EverQuest folder while that character is logged out.</span><button class="pri" id="bSave" ${l.dirty?'':'disabled'}>Save ${esc(l.fname.replace(/\.ini$/i,''))}</button></div>
+  <div id="copyBox"><p class="note">Downloads aren't available here. Copy this and paste it over the <code>[SpellLoadouts]</code> section of ${esc(l.fname)}:</p><textarea id="copyText" readonly></textarea><button id="bCopyText">Copy</button></div>`}
+function renderPick(){
+  $('cls').innerHTML=CS.map(c=>`<button class="${S.cls.has(c)?'on':''}" data-cls="${c}" aria-pressed="${S.cls.has(c)}">${c}</button>`).join('')+`<button data-cls="all">All</button><button data-cls="none">None</button>`;
+  const nc=S.cls.size;$('hint').textContent=(nc===CS.length?'All classes':nc?[...S.cls].join(' / '):'No classes chosen')+(S.lvl?' at level '+S.lvl:', any level')+(S.lo[S.cur]?' · remembered for '+S.lo[S.cur].fname.replace(/\.ini$/i,''):'');
+  const ul=$('plist'),more=$('more');
+  if(!S.sp.size){ul.innerHTML='';more.textContent='Load spells_us.txt to pick spells by name.';return}
+  let pool=S.scope==='book'&&S.bookIds.size?[...S.bookIds]:[...S.sp.keys()];
+  const q=S.q.trim().toLowerCase();
+  const rows=[];for(const id of pool){const o=S.sp.get(id);if(!o||o.ab)continue;const m=usable(o);if(m>=254)continue;if(q&&!o.n.toLowerCase().includes(q))continue;rows.push([m,o])}
+  rows.sort((a,b)=>a[0]-b[0]||a[1].n.localeCompare(b[1].n));
+  const inSet=new Set(curSet()?curSet().gems:[]);const cap=300;
+  ul.innerHTML=rows.slice(0,cap).map(([m,o])=>`<li tabindex="0" draggable="true" data-sp="${o.id}">${icoHtml(o)}<span><span class="pn">${esc(o.n)}</span><br><span class="pl">${esc(lvText(o))}</span></span>${inSet.has(o.id)?'<span class="in">in set</span>':''}</li>`).join('');
+  more.textContent=!rows.length?(S.scope==='book'&&!S.bookIds.size?'No spellbook export loaded, so this shows every spell. ':'')+'Nothing matches.':rows.length>cap?`Showing ${cap} of ${rows.length.toLocaleString()}. Search to narrow it down.`:`${rows.length.toLocaleString()} spell${rows.length>1?'s':''}`+(S.scope==='book'&&!S.bookIds.size?' (no spellbook export loaded, so this is every spell)':'');
+}
+
+/* ---------- save ---------- */
+const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zip(entries){const enc=new TextEncoder(),parts=[],cd=[];let off=0;const d=new Date(),dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1)),dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate());
+  for(const [name,data] of entries){const nb=enc.encode(name),db=typeof data==='string'?enc.encode(data):data,c=crc(db);
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(10,dt,true);h.setUint16(12,dd,true);h.setUint32(14,c,true);h.setUint32(18,db.length,true);h.setUint32(22,db.length,true);h.setUint16(26,nb.length,true);
+    parts.push(h.buffer,nb,db);const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(12,dt,true);e.setUint16(14,dd,true);e.setUint32(16,c,true);e.setUint32(20,db.length,true);e.setUint32(24,db.length,true);e.setUint16(28,nb.length,true);e.setUint32(42,off,true);
+    cd.push(e.buffer,nb);off+=30+nb.length+db.length}
+  const cdl=cd.reduce((a,x)=>a+(x.byteLength??x.length),0),end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,entries.length,true);end.setUint16(10,entries.length,true);end.setUint32(12,cdl,true);end.setUint32(16,off,true);
+  return new Blob([...parts,...cd,end.buffer],{type:'application/zip'})}
+const latin1=s=>{const b=new Uint8Array(s.length);for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);b[i]=c<256?c:63}return b};
+async function save(){const l=L();if(!l)return;const d=new Date(),pad=n=>String(n).padStart(2,'0'),stamp=`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}`;
+  const out=buildLO(l);
+  const fname=l.fname.replace(/\.ini$/i,'')+'_spellsets_'+stamp+'.zip',blob=zip([[l.fname,latin1(out)],[`_backup_${stamp}/${l.fname}`,latin1(l.text)]]);
+  try{if(downloads)await downloads.save({filename:fname,data:blob});else if(window.claude)throw {code:'unavailable'};else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+    l.text=out;l.lines=out.split(/\r?\n/);const re=parseLO(l.fname,out);l.a=re.a;l.b=re.b;l.dirty=false;msg('Saved. Unzip it into your EverQuest folder, overwriting '+l.fname+', while that character is logged out.');render()}
+  catch(e){if(e&&e.code==='declined')msg('Save cancelled.');else if(e&&e.code==='rate_limited')msg('A save prompt is already open. Try again in a moment.',true);else{showCopy(l);msg('Downloads are not available here, so the section is shown for copying.',true)}}}
+function showCopy(l){const b=$('copyBox');if(!b)return;b.style.display='block';$('copyText').value=['[SpellLoadouts]',...sectionLines(l)].join('\r\n')}
+
+/* ---------- events ---------- */
+for(const id of ['fLO','fBook','fIcons'])$(id).addEventListener('change',e=>{loadFiles(e.target.files);e.target.value=''});
+document.addEventListener('dragover',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files'))e.preventDefault()});
+document.addEventListener('drop',e=>{if(e.dataTransfer&&e.dataTransfer.files.length){e.preventDefault();loadFiles(e.dataTransfer.files)}});
+$('q').addEventListener('input',e=>{S.q=e.target.value;renderPick()});
+$('lvl').addEventListener('input',e=>{const v=parseInt(e.target.value,10);S.lvl=v>0?Math.min(v,125):0;saveFilter();renderPick();renderEd()});
+$('scope').addEventListener('change',e=>{S.scope=e.target.value;try{localStorage.setItem('eqss-scope',S.scope)}catch(_){}renderPick()});
+$('bNew').addEventListener('click',()=>{const l=L();const i=l.sets.findIndex(s=>!s.inuse);if(i<0)return;S.set=i;S.gem=0;change(()=>{l.sets[i]={inuse:true,name:'New set',gems:Array(l.gems).fill(0)}});setTimeout(()=>{const n=$('setName');n&&n.select()})});
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-gem],[data-sp]');if(!t)return;const l=L();
+  if(t.dataset.lo!=null){S.cur=+t.dataset.lo;S.set=firstUsed(L());S.gem=0;loadFilter();render()}
+  else if(t.id==='bUndo')undo();
+  else if(t.dataset.set!=null){S.set=+t.dataset.set;S.gem=0;render()}
+  else if(t.dataset.clear!=null){const k=+t.dataset.clear;change(()=>{curSet().gems[k]=0});S.gem=k;render()}
+  else if(t.dataset.gem!=null){S.gem=+t.dataset.gem;renderEd()}
+  else if(t.dataset.sp!=null)putSpell(+t.dataset.sp);
+  else if(t.dataset.cls){const c=t.dataset.cls;if(c==='all')CS.forEach(x=>S.cls.add(x));else if(c==='none')S.cls.clear();else S.cls.has(c)?S.cls.delete(c):S.cls.add(c);saveFilter();renderPick();renderEd()}
+  else if(t.id==='bDup'){const i=l.sets.findIndex(s=>!s.inuse);if(i<0)return;const s=curSet();change(()=>{l.sets[i]={inuse:true,name:(s.name+' copy').slice(0,64),gems:s.gems.slice()}});S.set=i;render()}
+  else if(t.id==='bUp'||t.id==='bDown'){const j=S.set+(t.id==='bUp'?-1:1);change(()=>{[l.sets[S.set],l.sets[j]]=[l.sets[j],l.sets[S.set]]});S.set=j;render()}
+  else if(t.id==='bClear')change(()=>{curSet().gems.fill(0)});
+  else if(t.id==='bDel'){const i=S.set;change(()=>{l.sets[i]={inuse:false,name:'',gems:Array(l.gems).fill(0)}});S.set=firstUsed(l);render();msg('Set deleted. Undo brings it back.')}
+  else if(t.id==='bCopy'){const to=S.lo[+$('toLO').value],s=curSet(),i=to.sets.findIndex(x=>!x.inuse);if(i<0){msg(to.fname+' has no free set slots.',true);return}
+    S.undo.push({lo:S.lo.indexOf(to),sets:JSON.stringify(to.sets),set:i});to.sets[i]={inuse:true,name:s.name,gems:s.gems.slice(0,to.gems).concat(Array(Math.max(0,to.gems-s.gems.length)).fill(0))};to.dirty=true;msg(`Copied "${s.name}" to ${to.fname}, slot ${i+1}. Save that loadout to keep it.`);render()}
+  else if(t.id==='bSave')save();
+  else if(t.id==='bCopyText'){navigator.clipboard?.writeText($('copyText').value).then(()=>msg('Copied.'),()=>{$('copyText').select();msg('Select-all is done; press Ctrl+C.')})}
+});
+document.addEventListener('input',e=>{if(e.target.id==='setName'){const l=L(),s=curSet(),v=e.target.value;if(!S.typing){S.undo.push({lo:S.cur,sets:JSON.stringify(l.sets),set:S.set});S.typing=true}
+  s.name=v;if(v&&!s.inuse)s.inuse=true;l.dirty=true;renderTabs();renderSets();const b=$('bSave');if(b)b.disabled=false}});
+document.addEventListener('focusout',e=>{if(e.target.id==='setName')S.typing=false});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&e.target.tagName!=='INPUT'){e.preventDefault();undo();return}
+  const g=e.target.closest&&e.target.closest('[data-gem]');if(g&&(e.key==='Delete'||e.key==='Backspace')){const k=+g.dataset.gem;if(curSet().gems[k])change(()=>{curSet().gems[k]=0});S.gem=k;render();document.querySelector(`[data-gem="${k}"]`)?.focus()}
+  else if(g&&e.key==='Enter'){S.gem=+g.dataset.gem;renderEd();document.querySelector(`[data-gem="${S.gem}"]`)?.focus()}
+  const p=e.target.closest&&e.target.closest('[data-sp]');if(p&&e.key==='Enter')putSpell(+p.dataset.sp)});
+/* drag: gems swap, spells drop onto gems */
+document.addEventListener('dragstart',e=>{const g=e.target.closest('[data-gem]'),p=e.target.closest('[data-sp]');if(g)e.dataTransfer.setData('text/plain','g'+g.dataset.gem);else if(p)e.dataTransfer.setData('text/plain','s'+p.dataset.sp)});
+document.addEventListener('dragover',e=>{const g=e.target.closest('[data-gem]');if(g&&![...e.dataTransfer.types].includes('Files')){e.preventDefault();document.querySelectorAll('.gem.over').forEach(x=>x!==g&&x.classList.remove('over'));g.classList.add('over')}});
+document.addEventListener('dragleave',e=>{const g=e.target.closest&&e.target.closest('[data-gem]');if(g&&!g.contains(e.relatedTarget))g.classList.remove('over')});
+document.addEventListener('drop',e=>{const g=e.target.closest('[data-gem]');if(!g||e.dataTransfer.files.length)return;e.preventDefault();const d=e.dataTransfer.getData('text/plain'),k=+g.dataset.gem;
+  if(d[0]==='g'){const j=+d.slice(1);if(j!==k)change(()=>{const a=curSet().gems;[a[j],a[k]]=[a[k],a[j]]});S.gem=k;render()}else if(d[0]==='s')putSpell(+d.slice(1),k)});
+
+/* ---------- start: restore cached spells, spellbook and icons ---------- */
+try{const sc=localStorage.getItem('eqss-scope');if(sc){S.scope=sc;$('scope').value=sc}}catch(_){}
+render();
+(async()=>{msg('Loading the spell list…');
+  /* a spells_us.txt you loaded yourself wins over the bundled list; the bundled one is used otherwise */
+  const own=await cGet('spells2');let ok=false;
+  if(own&&own.rows&&own.preferred){loadCachedSpells(own);S.dataSrc='from your '+(own.name||'spells_us.txt');ok=true}
+  else ok=await loadBundled();
+  if(!ok&&own&&own.rows){loadCachedSpells(own);S.dataSrc='from your '+(own.name||'spells_us.txt');ok=true}
+  const b=await cGet('book');if(Array.isArray(b))applyBook(b);
+  const ic=await cGet('icons');if(ic){for(const [i,f] of Object.entries(ic)){try{await readSheet(f,+i)}catch(_){}}}
+  msg(ok?'Spell list ready ('+S.dataSrc+'). Open your loadout files to start.':'Could not load the spell list. Use Spellbook export to add spells_us.txt from your EverQuest folder.',!ok);render()})();
+(async()=>{try{downloads=await window.claude?.use?.('downloads')}catch(_){downloads=null}})();
+}
+</script>
+</body>
+</html>
