@@ -37,6 +37,7 @@ WorkbenchUI is an EverQuest Legends UI skin made with the Workbench. It is built
 - Player window (all display types): HP, mana and endurance regen beside each bar, plus primary and secondary weapon icons.
 - Pet window: the health bar keeps its proper colour.
 - Inventory: narrower window, 6×2 main slots, buttons along the bottom, and one grid of every bag and bank slot.
+- Spell icons: the Modern UI's spell and spell gem icons.
 - Spell bar: display types with and without the spellbook button.
 - `RefreshBagLayout.bat` refits the Bags and Bank tabs to your own bags from `/outputfile inventory`, backing up first.
 
