@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WorkbenchUI - EverQuest Legends UI skin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eceef1,#14161b);--panel:light-dark(#ffffff,#1b1e25);--line:light-dark(#d5d9e0,#2e333e);--ink:light-dark(#16181d,#e8e6e1);--mute:light-dark(#5b6170,#9aa0ad);--brass:light-dark(#8c6c2c,#d6a849);--well:light-dark(#e3e6eb,#0f1115)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:48px 20px 64px}
+h1,h2{font-family:Cinzel,Georgia,serif;letter-spacing:-.01em;line-height:1.2}
+h1{font-size:clamp(32px,6vw,48px);margin:0 0 8px;color:var(--brass)}
+h2{font-size:22px;margin:40px 0 10px}
+.lede{font-size:18px;color:var(--mute);margin:0 0 28px;max-width:60ch}
+.dl{display:inline-flex;align-items:center;gap:10px;background:var(--brass);color:light-dark(#fff,#14161b);font-weight:600;text-decoration:none;padding:12px 20px;border-radius:8px;min-height:48px}
+.dl:hover{filter:brightness(1.08)}
+.size{color:var(--mute);font-size:14px;margin-left:12px}
+.credit{margin-top:28px;padding:14px 18px;border-left:3px solid var(--brass);background:var(--panel);border-radius:0 8px 8px 0}
+ul,ol{padding-left:22px}li{margin:4px 0}
+code{background:var(--well);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:14px}
+a{color:var(--brass)}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>WorkbenchUI</h1>
+<p class="lede">A UI skin for EverQuest Legends: regen numbers and weapon icons on the player window, a tidier inventory, and bag tabs that fit your own bags.</p>
+
+<a class="dl" href="WorkbenchUI.zip" download>Download WorkbenchUI.zip</a><span class="size">9.6 MB</span>
+
+<div class="credit">WorkbenchUI is built on <strong>LasherUI 1.3.2 (Modern variant)</strong>. LasherUI's layouts, input and visibility fixes, and use of the game's default_modern art are the base and inspiration for this skin.</div>
+
+<h2>Install</h2>
+<ol>
+<li>Close the game. If you already have a <code>uifiles\WorkbenchUI</code> folder, copy it somewhere safe first.</li>
+<li>Extract the zip into your EverQuest Legends folder (the one with <code>uifiles</code> in it).</li>
+<li>In game, type <code>/loadskin WorkbenchUI 1</code>. Go back any time with <code>/loadskin default 1</code>.</li>
+</ol>
+
+<h2>What's different</h2>
+<ul>
+<li><strong>Player window</strong> (display types 0–6): HP, mana and endurance regen beside each bar, and small primary and secondary weapon icons.</li>
+<li><strong>Pet window</strong>: the pet health bar keeps its proper colour instead of the washed-out tint the game forces on it.</li>
+<li><strong>Inventory</strong>: a narrower window with the 12 main slots in a 6×2 block, weight in the equipment area, buttons along the bottom, and one 8-wide grid of every bag and bank slot.</li>
+<li><strong>Spell bar</strong>: display type 2 has the spellbook button; display type 4 leaves it out.</li>
+</ul>
+
+<h2>Fit the Bags and Bank tabs to your bags</h2>
+<ol>
+<li>In game, type <code>/outputfile inventory</code>.</li>
+<li>Double-click <code>RefreshBagLayout.bat</code> in your EverQuest folder. It backs up the inventory window file before changing it.</li>
+<li>Type <code>/loadskin WorkbenchUI 1</code>.</li>
+</ol>
+
+<footer>
+Made with the <a href="../">EQ UI Workbench</a> editor. The artwork is the game's own and belongs to Daybreak Game Company; WorkbenchUI's own changes are CC0. EverQuest is a registered trademark of Daybreak Game Company LLC. This is a fan project, not made or endorsed by Daybreak.
+</footer>
+</main>
+</body>
+</html>

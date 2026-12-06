@@ -28,11 +28,25 @@ The Workbench never writes to your game folder. Saving downloads a `.zip` contai
 3. **Skin art and the Window designer:** click *Open uifiles folder* and pick your `uifiles` folder, then choose your skin from the *Skin* list.
 4. Edit, then *Save* and *Download .zip*.
 
+## WorkbenchUI skin
+
+**Download:** https://eqhafa.github.io/eq-ui-workbench/skin/ ([zip](skin/WorkbenchUI.zip))
+
+WorkbenchUI is an EverQuest Legends UI skin made with the Workbench. It is built on **LasherUI 1.3.2 (Modern variant)**, whose layouts, input and visibility fixes, and use of the game's default_modern art are the base and inspiration for it.
+
+- Player window (all display types): HP, mana and endurance regen beside each bar, plus primary and secondary weapon icons.
+- Pet window: the health bar keeps its proper colour.
+- Inventory: narrower window, 6×2 main slots, buttons along the bottom, and one grid of every bag and bank slot.
+- Spell bar: display types with and without the spellbook button.
+- `RefreshBagLayout.bat` refits the Bags and Bank tabs to your own bags from `/outputfile inventory`, backing up first.
+
+Install: extract the zip into your EverQuest Legends folder, then `/loadskin WorkbenchUI 1`. See the README.txt inside the zip.
+
 ## Notes
 
-- Not affiliated with or endorsed by Daybreak Game Company. EverQuest is a registered trademark of Daybreak Game Company LLC. No game files are included; the tool only reads files you choose.
+- Not affiliated with or endorsed by Daybreak Game Company. EverQuest is a registered trademark of Daybreak Game Company LLC. The tool includes no game files and only reads files you choose. The WorkbenchUI zip in `skin/` contains the game's own art, which belongs to Daybreak and is not covered by this project's licence.
 - Layout and skin data stay in your browser. A few editor preferences (locks, groups, calibrations) are kept in your browser's local storage.
 
 ## License
 
-CC0 1.0 Universal (public domain dedication). See [LICENSE](LICENSE).
+CC0 1.0 Universal (public domain dedication). See [LICENSE](LICENSE). This covers the project's own code and WorkbenchUI's own changes, not the EverQuest artwork in the skin zip.
