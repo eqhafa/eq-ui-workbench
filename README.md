@@ -2,7 +2,11 @@
 
 A browser-based editor for EverQuest (Live / Legends) UI skins and window layouts. Everything runs locally in your browser — no install, no server, and your files never leave your computer.
 
-**Open it:** https://eqhafa.github.io/eq-ui-workbench/
+**Start here:** https://eqhafa.github.io/eq-ui-workbench/ (links to every tool and the skin)
+
+- Screen layout: https://eqhafa.github.io/eq-ui-workbench/workbench/
+- Window designer: https://eqhafa.github.io/eq-ui-workbench/workbench/#designer
+- Spell Sets: https://eqhafa.github.io/eq-ui-workbench/spellsets/
 
 ## What it does
 
