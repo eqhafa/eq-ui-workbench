@@ -34,7 +34,9 @@ code{background:var(--well);border:1px solid var(--line);border-radius:4px;paddi
 .skinhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px}
 .skinhead .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .size{color:var(--mute);font-size:14px}
-.swatch{width:12px;height:12px;border-radius:3px;background:#4f9a72;border:1px solid #2c5a41}
+.swatch{width:12px;height:12px;border-radius:3px;border:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.variants{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.vbtn{min-height:40px;padding:8px 14px}
 figure{margin:0}
 .shot{background:var(--well);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .shot img{display:block;width:100%;height:auto}
@@ -94,10 +96,16 @@ footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--line);color:v
 </div>
 <div class="acts">
 <a class="btn solid" href="skin/WorkbenchUI.zip?v=9" download>Download WorkbenchUI (Brass)</a>
-<a class="btn" href="skin/WorkbenchUI-Jade.zip?v=1" download><span class="swatch" aria-hidden="true"></span>Download Jade variant</a>
-<span class="size">21 MB each</span>
 <a class="btn" href="skin/">Install guide</a>
 </div>
+</div>
+<div class="variants" aria-label="Colour variants">
+<span class="size">Colour variants, 21 MB each:</span>
+<a class="btn vbtn" href="skin/WorkbenchUI-Jade.zip?v=1" download title="jade frames, dark green panels"><span class="swatch" style="background:#4f9a72" aria-hidden="true"></span>Jade</a>
+<a class="btn vbtn" href="skin/WorkbenchUI-Steel.zip?v=1" download title="silver frames, near-black slate panels"><span class="swatch" style="background:#8f99a8" aria-hidden="true"></span>Steel</a>
+<a class="btn vbtn" href="skin/WorkbenchUI-Ember.zip?v=1" download title="red frames, dark red-brown panels"><span class="swatch" style="background:#b0503c" aria-hidden="true"></span>Ember</a>
+<a class="btn vbtn" href="skin/WorkbenchUI-Arcane.zip?v=1" download title="violet frames, dark purple panels"><span class="swatch" style="background:#8a6cc4" aria-hidden="true"></span>Arcane</a>
+<a class="btn vbtn" href="skin/WorkbenchUI-Frost.zip?v=1" download title="icy blue frames, dark blue-grey panels"><span class="swatch" style="background:#6fa9cf" aria-hidden="true"></span>Frost</a>
 </div>
 
 <figure class="hero-shot shot">

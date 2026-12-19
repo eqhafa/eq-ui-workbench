@@ -34,7 +34,7 @@ The Workbench never writes to your game folder. Saving downloads a `.zip` contai
 
 ## WorkbenchUI skin
 
-**Download:** https://eqhafa.github.io/eq-ui-workbench/skin/ ([Brass zip](skin/WorkbenchUI.zip), [Jade variant zip](skin/WorkbenchUI-Jade.zip))
+**Download:** https://eqhafa.github.io/eq-ui-workbench/skin/ ([Brass zip](skin/WorkbenchUI.zip); colour variants: [Jade](skin/WorkbenchUI-Jade.zip), [Steel](skin/WorkbenchUI-Steel.zip), [Ember](skin/WorkbenchUI-Ember.zip), [Arcane](skin/WorkbenchUI-Arcane.zip), [Frost](skin/WorkbenchUI-Frost.zip))
 
 WorkbenchUI is an EverQuest Legends UI skin made with the Workbench. It is built on **LasherUI 1.3.2 (Modern variant)**, whose layouts, input and visibility fixes, and use of the game's default_modern art are the base and inspiration for it.
 
