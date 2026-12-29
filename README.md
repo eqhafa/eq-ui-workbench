@@ -62,6 +62,8 @@ Vesper is a more decorative EverQuest Legends UI skin built on WorkbenchUI: ink-
 
 Install: if you have an older Vesper, move its `uifiles\Vesper` folder away first. Extract the zip into your EverQuest Legends folder, then `/loadskin Vesper 1`. See the README.txt inside the zip.
 
+Prefer a background and gold frame on your hotbars? Add the [framed hotbars](vesper/Vesper-framed-hotbars.zip) (3 KB) on top.
+
 | Inventory | Player and pet | Spell bar |
 | --- | --- | --- |
 | ![Inventory](vesper/img/inventory.jpg) | ![Player and pet windows](vesper/img/player.jpg) | ![Spell bar](vesper/img/spells.jpg) |
