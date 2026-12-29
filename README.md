@@ -55,12 +55,12 @@ Install: extract the zip into your EverQuest Legends folder, then `/loadskin Wor
 
 Vesper is a more decorative EverQuest Legends UI skin built on WorkbenchUI: ink-dark panels, fine gilt frames, large numbers, and high-resolution spell and item icons.
 
-- Player and target windows: buffs on top, on the bottom or hidden. The player window can add weapon slots, or weapon and neck slots, and show regen or percentages on its bars.
+- Player and target windows: buffs on top, on the bottom or hidden. The player window can add weapon and neck slots, with regen or percentages on its bars.
 - Inventory: health, mana, endurance and experience above your gear, a Stats tab, and every bag in one grid.
 - Spell bar: icons on the left or mirrored to the right.
 - `RefreshBagLayout.bat` refits the Bags and Bank tabs to your own bags, backing up first.
 
-Install: extract the zip into your EverQuest Legends folder, then `/loadskin Vesper 1`. See the README.txt inside the zip.
+Install: if you have an older Vesper, move its `uifiles\Vesper` folder away first. Extract the zip into your EverQuest Legends folder, then `/loadskin Vesper 1`. See the README.txt inside the zip.
 
 | Inventory | Player and pet | Spell bar |
 | --- | --- | --- |
