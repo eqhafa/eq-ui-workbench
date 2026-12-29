@@ -47,11 +47,30 @@ WorkbenchUI is an EverQuest Legends UI skin made with the Workbench. It is built
 
 Install: extract the zip into your EverQuest Legends folder, then `/loadskin WorkbenchUI 1`. See the README.txt inside the zip.
 
+## Vesper skin
+
+**Download:** https://eqhafa.github.io/eq-ui-workbench/vesper/ ([zip, 59 MB](vesper/Vesper.zip))
+
+[![Vesper in game](vesper/img/screen.jpg)](https://eqhafa.github.io/eq-ui-workbench/vesper/)
+
+Vesper is a more decorative EverQuest Legends UI skin built on WorkbenchUI: ink-dark panels, fine gilt frames, large numbers, and high-resolution spell and item icons.
+
+- Player and target windows: buffs on top, on the bottom or hidden. The player window can add weapon slots, or weapon and neck slots.
+- Inventory: health, mana, endurance and experience above your gear, a Stats tab, and every bag in one grid.
+- Spell bar: icons on the left or mirrored to the right.
+- `RefreshBagLayout.bat` refits the Bags and Bank tabs to your own bags, backing up first.
+
+Install: extract the zip into your EverQuest Legends folder, then `/loadskin Vesper 1`. See the README.txt inside the zip.
+
+| Inventory | Player and pet | Spell bar |
+| --- | --- | --- |
+| ![Inventory](vesper/img/inventory.jpg) | ![Player and pet windows](vesper/img/player.jpg) | ![Spell bar](vesper/img/spells.jpg) |
+
 ## Notes
 
-- Not affiliated with or endorsed by Daybreak Game Company. EverQuest is a registered trademark of Daybreak Game Company LLC. The tool includes no game files and only reads files you choose. The WorkbenchUI zip in `skin/` contains the game's own art, which belongs to Daybreak and is not covered by this project's licence.
+- Not affiliated with or endorsed by Daybreak Game Company. EverQuest is a registered trademark of Daybreak Game Company LLC. The tool includes no game files and only reads files you choose. The WorkbenchUI zips in `skin/` and the Vesper zip in `vesper/` contain the game's own art (upscaled, in Vesper's case), which belongs to Daybreak and is not covered by this project's licence.
 - Layout and skin data stay in your browser. A few editor preferences (locks, groups, calibrations) are kept in your browser's local storage.
 
 ## License
 
-CC0 1.0 Universal (public domain dedication). See [LICENSE](LICENSE). This covers the project's own code and WorkbenchUI's own changes, not the EverQuest artwork in the skin zip.
+CC0 1.0 Universal (public domain dedication). See [LICENSE](LICENSE). This covers the project's own code and the skins' own changes, not the EverQuest artwork in the skin zips.

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vesper - EverQuest Legends UI skin</title>
+<meta name="description" content="Vesper is a UI skin for EverQuest Legends: ink-dark panels, fine gilt frames, large readable numbers and sharp high-resolution icons.">
+<meta property="og:title" content="Vesper - EverQuest Legends UI skin">
+<meta property="og:description" content="Ink-dark panels, fine gilt frames, large readable numbers and sharp high-resolution icons.">
+<meta property="og:image" content="https://eqhafa.github.io/eq-ui-workbench/vesper/img/screen.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:light-dark(#eceef1,#14161b);--panel:light-dark(#ffffff,#1b1e25);--line:light-dark(#d5d9e0,#2e333e);--ink:light-dark(#16181d,#e8e6e1);--mute:light-dark(#5b6170,#9aa0ad);--brass:light-dark(#8c6c2c,#d6a849);--well:light-dark(#e3e6eb,#0f1115)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:56px 24px 72px}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;letter-spacing:-.01em;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,54px);margin:0 0 10px;color:var(--brass)}
+h2{font-size:clamp(24px,3.4vw,32px);margin:0 0 8px}
+h3{font-size:20px;margin:0 0 8px}
+.lede{font-size:18px;color:var(--mute);margin:0;max-width:62ch;text-wrap:pretty}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+section{margin-top:64px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:24px}
+.tool{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px 22px 20px}
+.tool p{margin:0 0 18px;color:var(--mute);flex:1;text-wrap:pretty}
+.tool .needs{font-size:14px;margin:-6px 0 18px;color:var(--mute)}
+.tool .needs code{font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:flex-start;min-height:44px;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid var(--brass);color:var(--brass)}
+.btn:hover{background:color-mix(in srgb,var(--brass) 12%,transparent)}
+.btn.solid{background:var(--brass);color:light-dark(#fff,#14161b)}
+.btn.solid:hover{filter:brightness(1.08);background:var(--brass)}
+.btn:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+code{background:var(--well);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:14px}
+.skinhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px}
+.skinhead .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.size{color:var(--mute);font-size:14px}
+.swatch{width:12px;height:12px;border-radius:3px;border:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.variants{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.vbtn{min-height:40px;padding:8px 14px}
+figure{margin:0}
+.shot{background:var(--well);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.hero-shot{margin-top:24px}
+.gallery{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin-top:16px;align-items:start}
+.gallery .stack{display:grid;gap:16px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 28px;margin:28px 0 0;padding:0;list-style:none}
+.features li{padding-left:14px;border-left:2px solid var(--line)}
+.features b{display:block;font-weight:600}
+.features span{color:var(--mute);font-size:15px}
+.credit{margin-top:28px;padding:14px 18px;border-left:3px solid var(--brass);background:var(--panel);border-radius:0 8px 8px 0;max-width:72ch}
+a{color:var(--brass)}
+footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media (max-width:760px){.gallery{grid-template-columns:1fr}main{padding-top:40px}}
+.actions{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:22px}
+.pair{display:grid;grid-template-columns:2fr 2fr 1.55fr;gap:16px;margin-top:20px;align-items:start}
+.inv{display:grid;grid-template-columns:1342fr 784fr 346fr;gap:16px;margin-top:20px;align-items:start}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px 48px}
+.cols h2{font-size:24px}
+ul,ol{padding-left:22px}.features{padding-left:0}.cols li{margin:6px 0}
+@media (max-width:760px){.pair,.inv{grid-template-columns:1fr}.inv figure:last-child .shot{max-width:300px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow"><a href="../">EQ UI Workbench</a></p>
+<h1>Vesper</h1>
+<p class="lede">A UI skin for EverQuest Legends. Ink-dark panels with fine gilt frames, large numbers where they matter, and colour saved for your bars, icons and spells.</p>
+<div class="actions">
+<a class="btn solid" href="Vesper.zip?v=1" download>Download Vesper</a>
+<a class="btn" href="#install">How to install</a>
+<span class="size">59 MB, icon art and bag layout script included</span>
+</div>
+</header>
+
+<figure class="hero-shot">
+<a class="shot" style="display:block" href="img/screen-4k.jpg"><img src="img/screen.jpg" width="1920" height="1079" alt="Vesper across a whole 4K screen: spell bar, hotbars and chat on the left, pet and player windows bottom centre, target window bottom right, and spell effects along the top right edge."></a>
+<figcaption>In game at 4K with UI Scaling at 1.75x. Select the picture to see it full size.</figcaption>
+</figure>
+
+<section aria-labelledby="hud-h">
+<h2 id="hud-h">Read a fight at a glance</h2>
+<div class="pair">
+<figure>
+<div class="shot"><img src="img/player.jpg" width="589" height="549" loading="lazy" alt="The pet window above the player window: health, mana and endurance bars with large numbers, regen on the right, stance and invocation, and weapon and neck slots."></div>
+<figcaption>Pet and player: big numbers, regen on each bar, and optional weapon and neck slots.</figcaption>
+</figure>
+<figure>
+<div class="shot"><img src="img/target.jpg" width="590" height="352" loading="lazy" alt="The target window: level badge, health, mana and endurance bars, buffs above and the target of the target below."></div>
+<figcaption>Target: matches the player window, with buffs above, below or hidden.</figcaption>
+</figure>
+<figure>
+<div class="shot"><img src="img/hotbar.jpg" width="458" height="304" loading="lazy" alt="Hotbar buttons with high-resolution spell icons and clear key labels."></div>
+<figcaption>Hotbars: sharp icons, no frame in the way.</figcaption>
+</figure>
+</div>
+</section>
+
+<section aria-labelledby="inv-h">
+<h2 id="inv-h">Everything you carry, in one window</h2>
+<div class="inv">
+<figure>
+<div class="shot"><img src="img/inventory.jpg" width="1342" height="1067" loading="lazy" alt="The inventory: every bag slot in one scrolling grid on the left, and on the right health, mana, endurance and experience above a six by four grid of gear and two rows of bags."></div>
+<figcaption>Default inventory: every bag in one grid beside your gear.</figcaption>
+</figure>
+<figure>
+<div class="shot"><img src="img/inventory-equipment.jpg" width="784" height="1060" loading="lazy" alt="The narrower inventory without the combined bag grid."></div>
+<figcaption>The same without the combined bags.</figcaption>
+</figure>
+<figure>
+<div class="shot"><img src="img/spells.jpg" width="346" height="861" loading="lazy" alt="The spell bar with coloured name plates and a Spell Book button at the bottom."></div>
+<figcaption>Spell bar</figcaption>
+</figure>
+</div>
+<ul class="features">
+<li><b>Windows that match</b><span>Player, target, pet, buff, spell, map and menu windows are restyled in every display type.</span></li>
+<li><b>Three takes on player and target</b><span>Buffs on top, on the bottom or hidden. The player window can add weapon slots, or weapon and neck slots.</span></li>
+<li><b>Spell bar, either way round</b><span>Icons on the left or mirrored to the right, with or without the numbers.</span></li>
+<li><b>Sharper icons</b><span>The game's own spell and item icons, upscaled so they stay crisp when you enlarge the interface.</span></li>
+</ul>
+</section>
+
+<section class="cols">
+<div id="install">
+<h2>Install</h2>
+<ol>
+<li>Close the game. If you already have a <code>uifiles\Vesper</code> folder, copy it somewhere safe first.</li>
+<li>Extract the zip into your EverQuest Legends folder (the one with <code>uifiles</code> in it).</li>
+<li>In game, type <code>/loadskin Vesper 1</code>. Go back any time with <code>/loadskin default 1</code>.</li>
+<li>Right-click a window to pick its display type. Look for the ones that start with "Vesper".</li>
+</ol>
+<p>The screenshots use the Bahnschrift SemiBold font, which you pick in the game's Options. The README in the zip covers that, crisp text on 4K screens, and hotbars with a frame.</p>
+</div>
+<div id="bags">
+<h2>Fit the tabs to your bags</h2>
+<p>The Bags and Bank tabs come set up for one particular set of bags. To match yours:</p>
+<ol>
+<li>In game, type <code>/outputfile inventory</code>.</li>
+<li>Double-click <code>RefreshBagLayout.bat</code> in your EverQuest folder. It backs up the inventory window file before changing it.</li>
+<li>Type <code>/loadskin Vesper 1</code>.</li>
+</ol>
+<p>Using WorkbenchUI too? This copy of the script replaces the one that came with it. Run <code>RefreshBagLayout.bat WorkbenchUI</code> from a command prompt to fit that skin.</p>
+</div>
+</section>
+
+<div class="credit">Vesper is built on <a href="../skin/">WorkbenchUI</a>, which is built on <strong>LasherUI 1.3.2 (Modern variant)</strong>. Thank you to LasherUI's author.</div>
+
+<footer>
+Vesper's own changes and artwork are CC0 (public domain). Spell and item icons are upscaled with Real-ESRGAN from the game's own art, which belongs to Daybreak Game Company and is not covered by that. EverQuest is a registered trademark of Daybreak Game Company LLC. This is a fan project, not made or endorsed by Daybreak.
+</footer>
+</main>
+</body>
+</html>
