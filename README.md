@@ -49,20 +49,24 @@ Install: extract the zip into your EverQuest Legends folder, then `/loadskin Wor
 
 ## Vesper skin
 
-**Download:** https://eqhafa.github.io/eq-ui-workbench/vesper/ ([zip, 59 MB](vesper/Vesper.zip))
+**Download:** https://eqhafa.github.io/eq-ui-workbench/vesper/ ([zip, 8 MB](vesper/Vesper.zip))
 
 [![Vesper in game](vesper/img/screen.jpg)](https://eqhafa.github.io/eq-ui-workbench/vesper/)
 
-Vesper is a more decorative EverQuest Legends UI skin built on WorkbenchUI: ink-dark panels, fine gilt frames, large numbers, and high-resolution spell and item icons.
+Vesper is a more decorative EverQuest Legends UI skin built on WorkbenchUI: ink-dark panels, fine gilt frames, large numbers, and an optional pack of high-resolution spell and item icons.
 
 - Player and target windows: buffs on top, on the bottom or hidden. The player window can add weapon and neck slots, with regen or percentages on its bars.
-- Inventory: health, mana, endurance and experience above your gear, a Stats tab, and every bag in one grid.
+- Inventory: health, mana, endurance and experience above your gear, a Stats tab, and every bag in one grid. A Legacy layout keeps stats beside your gear.
 - Spell bar: icons on the left or mirrored to the right.
 - `RefreshBagLayout.bat` refits the Bags and Bank tabs to your own bags, backing up first.
 
-Install: if you have an older Vesper, move its `uifiles\Vesper` folder away first. Extract the zip into your EverQuest Legends folder, then `/loadskin Vesper 1`. See the README.txt inside the zip.
+Install: extract the zip into your EverQuest Legends folder (over an older Vesper is fine), then `/loadskin Vesper 1`. See the README.txt inside the zip.
 
-Prefer a background and gold frame on your hotbars? Add the [framed hotbars](vesper/Vesper-framed-hotbars.zip) (3 KB) on top.
+Optional extras, extracted on top the same way:
+
+- [Icon pack](vesper/Vesper-icons.zip) (51 MB): high-resolution spell and item icons, as in the screenshots. Needed only once.
+- [XP bars](vesper/Vesper-xp-bars.zip) (74 KB): experience and AA experience on the player window, in place of the bandolier slots.
+- [Framed hotbars](vesper/Vesper-framed-hotbars.zip) (6 KB): a dark background and gold frame on every hotbar.
 
 | Inventory | Player and pet | Spell bar |
 | --- | --- | --- |
@@ -70,7 +74,7 @@ Prefer a background and gold frame on your hotbars? Add the [framed hotbars](ves
 
 ## Notes
 
-- Not affiliated with or endorsed by Daybreak Game Company. EverQuest is a registered trademark of Daybreak Game Company LLC. The tool includes no game files and only reads files you choose. The WorkbenchUI zips in `skin/` and the Vesper zip in `vesper/` contain the game's own art (upscaled, in Vesper's case), which belongs to Daybreak and is not covered by this project's licence.
+- Not affiliated with or endorsed by Daybreak Game Company. EverQuest is a registered trademark of Daybreak Game Company LLC. The tool includes no game files and only reads files you choose. The WorkbenchUI zips in `skin/` and the Vesper zips in `vesper/` contain the game's own art (partly upscaled, in Vesper's case), which belongs to Daybreak and is not covered by this project's licence.
 - Layout and skin data stay in your browser. A few editor preferences (locks, groups, calibrations) are kept in your browser's local storage.
 
 ## License

@@ -71,15 +71,16 @@ ul,ol{padding-left:22px}.features{padding-left:0}.cols li{margin:6px 0}
 <h1>Vesper</h1>
 <p class="lede">A UI skin for EverQuest Legends. Ink-dark panels with fine gilt frames, large numbers where they matter, and colour saved for your bars, icons and spells.</p>
 <div class="actions">
-<a class="btn solid" href="Vesper.zip?v=5" download>Download Vesper</a>
+<a class="btn solid" href="Vesper.zip?v=6" download>Download Vesper</a>
+<a class="btn" href="Vesper-icons.zip?v=1" download>Download icon pack</a>
 <a class="btn" href="#install">How to install</a>
-<span class="size">59 MB, icon art and bag layout script included</span>
+<span class="size">Vesper is 8 MB. The sharp icons are a separate 51 MB pack. Version 2026-12-30.</span>
 </div>
 </header>
 
 <figure class="hero-shot">
 <a class="shot" style="display:block" href="img/screen-4k.jpg?v=2"><img src="img/screen.jpg?v=2" width="1920" height="1079" alt="Vesper across a whole 4K screen: spell bar, hotbars and chat on the left, pet and player windows bottom centre, the inventory open on the right, and spell effects along the top right edge."></a>
-<figcaption>In game at 4K with UI Scaling at 1.75x. Select the picture to see it full size.</figcaption>
+<figcaption>In game at 4K with UI Scaling at 1.75x and the icon pack installed. Select the picture to see it full size.</figcaption>
 </figure>
 
 <section aria-labelledby="hud-h">
@@ -95,7 +96,7 @@ ul,ol{padding-left:22px}.features{padding-left:0}.cols li{margin:6px 0}
 </figure>
 <figure>
 <div class="shot"><img src="img/hotbar.jpg?v=2" width="458" height="304" loading="lazy" alt="Hotbar buttons with high-resolution spell icons and clear key labels."></div>
-<figcaption>Hotbars: sharp icons, no frame in the way. <a href="#framed-hotbars">Framed version</a></figcaption>
+<figcaption>Hotbars: no frame in the way, shown with the icon pack. <a href="#framed-hotbars">Framed version</a></figcaption>
 </figure>
 </div>
 </section>
@@ -118,10 +119,11 @@ ul,ol{padding-left:22px}.features{padding-left:0}.cols li{margin:6px 0}
 </div>
 <ul class="features">
 <li><b>Windows that match</b><span>Player, target, pet, buff, spell, map and menu windows are restyled in every display type.</span></li>
-<li><b>Three takes on player and target</b><span>Buffs on top, on the bottom or hidden. The player window can add weapon and neck slots, with regen or percentages on its bars.</span></li>
+<li><b>Three takes on player and target</b><span>Buffs on top, on the bottom or hidden. The player window can add weapon and neck slots, with regen or percentages on its bars, or <a href="#xp-bars">XP bars</a> instead of the slots.</span></li>
 <li><b>Spell bar, either way round</b><span>Icons on the left or mirrored to the right, with or without the numbers.</span></li>
 <li><b>Extended targets</b><span>A square around the icon marks the enemy you have targeted, in its con colour.</span></li>
-<li><b>Sharper icons</b><span>The game's own spell and item icons, upscaled so they stay crisp when you enlarge the interface.</span></li>
+<li><b>Classic inventory too</b><span>"Legacy Layout" keeps your stats and resists beside your gear, with the same Bags and Bank tabs.</span></li>
+<li><b>Sharper icons</b><span>Add the <a href="#icon-pack">icon pack</a> for upscaled spell and item icons that stay crisp when you enlarge the interface.</span></li>
 </ul>
 </section>
 
@@ -129,8 +131,9 @@ ul,ol{padding-left:22px}.features{padding-left:0}.cols li{margin:6px 0}
 <div id="install">
 <h2>Install</h2>
 <ol>
-<li>Close the game. If you already have a <code>uifiles\Vesper</code> folder, move it somewhere else first. Files left over from an older version can break the inventory window's right-click menu.</li>
-<li>Extract the zip into your EverQuest Legends folder (the one with <code>uifiles</code> in it).</li>
+<li>Close the game.</li>
+<li>Extract the zip into your EverQuest Legends folder (the one with <code>uifiles</code> in it). Updating? Extract over the old version and say yes to replacing files.</li>
+<li>For the sharp icons in the screenshots, extract the <a href="#icon-pack">icon pack</a> the same way.</li>
 <li>In game, type <code>/loadskin Vesper 1</code>. Go back any time with <code>/loadskin default 1</code>.</li>
 <li>Right-click a window to pick its display type. Look for the ones that start with "Vesper".</li>
 </ol>
@@ -141,21 +144,37 @@ ul,ol{padding-left:22px}.features{padding-left:0}.cols li{margin:6px 0}
 <p>The Bags and Bank tabs come set up for one particular set of bags. To match yours:</p>
 <ol>
 <li>In game, type <code>/outputfile inventory</code>.</li>
-<li>Double-click <code>RefreshBagLayout.bat</code> in your EverQuest folder. It backs up the inventory window file before changing it.</li>
+<li>Double-click <code>RefreshBagLayout.bat</code> in your EverQuest folder. It updates every inventory layout that has a bag grid, and backs up each file first.</li>
 <li>Type <code>/loadskin Vesper 1</code>.</li>
 </ol>
+<p>Run it again after updating Vesper.</p>
 <p>Using WorkbenchUI too? This copy of the script replaces the one that came with it. Run <code>RefreshBagLayout.bat WorkbenchUI</code> from a command prompt to fit that skin.</p>
 </div>
 </section>
 
-<section id="framed-hotbars" aria-labelledby="fh-h">
-<h2 id="fh-h">Prefer framed hotbars?</h2>
-<p class="lede">Vesper's hotbars are just the buttons. This add-on gives every hotbar a dark background and gold frame. It needs Vesper installed first.</p>
-<div class="actions">
-<a class="btn" href="Vesper-framed-hotbars.zip?v=1" download>Download framed hotbars</a>
-<span class="size">3 KB</span>
+<section id="extras" aria-labelledby="ex-h">
+<h2 id="ex-h">Optional extras</h2>
+<p class="lede">Install Vesper first, then extract any of these into the same folder and type <code>/loadskin Vesper 1</code>. Each has a short README that explains how to switch back.</p>
+<div class="tools">
+<div class="tool" id="icon-pack">
+<h3>Icon pack</h3>
+<p>The game's own spell and item icons, upscaled so they stay crisp when you enlarge the interface. Without it you see the game's normal icons. You only need it once: updating Vesper leaves it alone.</p>
+<a class="btn" href="Vesper-icons.zip?v=1" download>Download icon pack</a>
+<span class="size" style="margin-top:8px">51 MB. Close the game before extracting.</span>
 </div>
-<p>Extract it into your EverQuest Legends folder, replace the file when asked, then type <code>/loadskin Vesper 1</code>. The README inside explains how to switch back.</p>
+<div class="tool" id="xp-bars">
+<h3>XP bars</h3>
+<p>Experience and AA experience on the player window, each with its percentage. They take the place of the weapon and neck slots. Pick a display type that starts with "Vesper XP".</p>
+<a class="btn" href="Vesper-xp-bars.zip?v=1" download>Download XP bars</a>
+<span class="size" style="margin-top:8px">74 KB. Extract it again after updating Vesper.</span>
+</div>
+<div class="tool" id="framed-hotbars">
+<h3>Framed hotbars</h3>
+<p>Vesper's hotbars are just the buttons. This gives every hotbar a dark background and gold frame.</p>
+<a class="btn" href="Vesper-framed-hotbars.zip?v=2" download>Download framed hotbars</a>
+<span class="size" style="margin-top:8px">6 KB. Extract it again after updating Vesper.</span>
+</div>
+</div>
 </section>
 
 <div class="credit">Vesper is built on <a href="../skin/">WorkbenchUI</a>, which is built on <strong>LasherUI 1.3.2 (Modern variant)</strong>. Thank you to LasherUI's author.</div>
