@@ -57,11 +57,14 @@ footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--line);color:v
 @media (max-width:760px){.gallery{grid-template-columns:1fr}main{padding-top:40px}}
 .actions{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:22px}
 .pair{display:grid;grid-template-columns:2fr 2fr 1.55fr;gap:16px;margin-top:20px;align-items:start}
-.inv{display:grid;grid-template-columns:1342fr 784fr 346fr;gap:16px;margin-top:20px;align-items:start}
+.inv2{display:grid;grid-template-columns:1260fr 1301fr;gap:16px;margin-top:20px;align-items:start}
+.inv{display:grid;grid-template-columns:784fr 346fr 1342fr;gap:16px;margin-top:20px;align-items:start}
+.inv .features{margin:0 0 0 12px}
+.tool img{display:block;width:100%;height:auto;margin:0 0 18px;border-radius:6px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px 48px}
 .cols h2{font-size:24px}
 ul,ol{padding-left:22px}.features{padding-left:0}.cols li{margin:6px 0}
-@media (max-width:760px){.pair,.inv{grid-template-columns:1fr}.inv figure:last-child .shot{max-width:300px}}
+@media (max-width:760px){.pair,.inv,.inv2{grid-template-columns:1fr}.inv .features{margin:8px 0 0}.inv figure:nth-child(2) .shot{max-width:300px}}
 </style>
 </head>
 <body>
@@ -103,20 +106,25 @@ ul,ol{padding-left:22px}.features{padding-left:0}.cols li{margin:6px 0}
 
 <section aria-labelledby="inv-h">
 <h2 id="inv-h">Everything you carry, in one window</h2>
-<div class="inv">
+<div class="inv2">
 <figure>
 <div class="shot"><img src="img/inventory.jpg?v=2" width="1328" height="1054" loading="lazy" alt="The inventory: every bag slot in one scrolling grid on the left, and on the right health, mana, endurance and experience above a six by four grid of gear and two rows of bags."></div>
 <figcaption>Default inventory: every bag in one grid beside your gear.</figcaption>
 </figure>
 <figure>
+<div class="shot"><img src="img/inventory-legacy.jpg?v=1" width="1386" height="1065" loading="lazy" alt="The Legacy inventory: the Bags and Bank tabs on the left, and on the right stats and resists listed beside the worn gear, with currency and a row of buttons along the bottom."></div>
+<figcaption>Legacy inventory: stats and resists beside your gear.</figcaption>
+</figure>
+</div>
+<div class="inv">
+<figure>
 <div class="shot"><img src="img/inventory-equipment.jpg?v=2" width="776" height="1057" loading="lazy" alt="The narrower inventory without the combined bag grid."></div>
-<figcaption>The same without the combined bags.</figcaption>
+<figcaption>Default inventory without the combined bags.</figcaption>
 </figure>
 <figure>
 <div class="shot"><img src="img/spells.jpg" width="346" height="861" loading="lazy" alt="The spell bar with coloured name plates and a Spell Book button at the bottom."></div>
 <figcaption>Spell bar</figcaption>
 </figure>
-</div>
 <ul class="features">
 <li><b>Windows that match</b><span>Player, target, pet, buff, spell, map and menu windows are restyled in every display type.</span></li>
 <li><b>Three takes on player and target</b><span>Buffs on top, on the bottom or hidden. The player window can add weapon and neck slots, with regen or percentages on its bars, or <a href="#xp-bars">XP bars</a> instead of the slots.</span></li>
@@ -125,6 +133,7 @@ ul,ol{padding-left:22px}.features{padding-left:0}.cols li{margin:6px 0}
 <li><b>Classic inventory too</b><span>"Legacy Layout" keeps your stats and resists beside your gear, with the same Bags and Bank tabs.</span></li>
 <li><b>Sharper icons</b><span>Add the <a href="#icon-pack">icon pack</a> for upscaled spell and item icons that stay crisp when you enlarge the interface.</span></li>
 </ul>
+</div>
 </section>
 
 <section class="cols">
@@ -165,6 +174,7 @@ ul,ol{padding-left:22px}.features{padding-left:0}.cols li{margin:6px 0}
 <div class="tool" id="xp-bars">
 <h3>XP bars</h3>
 <p>Experience and AA experience on the player window, each with its percentage. They take the place of the weapon and neck slots. Pick a display type that starts with "Vesper XP".</p>
+<img src="img/xp-bars.jpg?v=1" width="570" height="281" loading="lazy" alt="The player window with a violet experience bar at 99% and a green AA experience bar at 4% under health, mana and endurance.">
 <a class="btn" href="Vesper-xp-bars.zip?v=1" download>Download XP bars</a>
 <span class="size" style="margin-top:8px">74 KB. Extract it again after updating Vesper.</span>
 </div>
