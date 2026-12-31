@@ -60,6 +60,7 @@ footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--line);color:v
 .inv2{display:grid;grid-template-columns:1254fr 1364fr;gap:16px;margin-top:20px;align-items:start}
 .inv{display:grid;grid-template-columns:784fr 346fr 1342fr;gap:16px;margin-top:20px;align-items:start}
 .inv .features{margin:0 0 0 12px}
+.pairs{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
 .tool img{display:block;width:100%;height:auto;margin:0 0 18px;border-radius:6px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px 48px}
 .cols h2{font-size:24px}
@@ -74,10 +75,10 @@ ul,ol{padding-left:22px}.features{padding-left:0}.cols li{margin:6px 0}
 <h1>Vesper</h1>
 <p class="lede">A UI skin for EverQuest Legends. Ink-dark panels with fine gilt frames, large numbers where they matter, and colour saved for your bars, icons and spells.</p>
 <div class="actions">
-<a class="btn solid" href="Vesper.zip?v=7" download>Download Vesper</a>
+<a class="btn solid" href="Vesper.zip?v=8" download>Download Vesper</a>
 <a class="btn" href="Vesper-icons.zip?v=1" download>Download icon pack</a>
 <a class="btn" href="#install">How to install</a>
-<span class="size">Vesper is 8 MB. The sharp icons are a separate 51 MB pack. Version 2026-12-30, second update.</span>
+<span class="size">Vesper is 8 MB. The sharp icons are a separate 51 MB pack. Version 2026-12-30, third update.</span>
 </div>
 </header>
 
@@ -164,7 +165,7 @@ ul,ol{padding-left:22px}.features{padding-left:0}.cols li{margin:6px 0}
 <section id="extras" aria-labelledby="ex-h">
 <h2 id="ex-h">Optional extras</h2>
 <p class="lede">Install Vesper first, then extract any of these into the same folder and type <code>/loadskin Vesper 1</code>. Each has a short README that explains how to switch back.</p>
-<div class="tools">
+<div class="tools pairs">
 <div class="tool" id="icon-pack">
 <h3>Icon pack</h3>
 <p>The game's own spell and item icons, upscaled so they stay crisp when you enlarge the interface. Without it you see the game's normal icons. You only need it once: updating Vesper leaves it alone.</p>
@@ -183,6 +184,13 @@ ul,ol{padding-left:22px}.features{padding-left:0}.cols li{margin:6px 0}
 <p>Vesper's hotbars are just the buttons. This gives every hotbar a dark background and gold frame.</p>
 <a class="btn" href="Vesper-framed-hotbars.zip?v=2" download>Download framed hotbars</a>
 <span class="size" style="margin-top:8px">6 KB. Extract it again after updating Vesper.</span>
+</div>
+<div class="tool" id="target-ring">
+<h3>Target ring</h3>
+<p>An ornamental ring on the ground under your target, drawn for each of the seven con colours.</p>
+<img src="img/target-ring.jpg?v=1" width="1140" height="570" loading="lazy" alt="Preview of the seven target rings: grey, green, light blue and blue above white, yellow and red. Each has a dark band between two metal rails, with star-shaped points around it.">
+<a class="btn" href="Vesper-target-ring.zip?v=1" download>Download target ring</a>
+<span class="size" style="margin-top:8px">6 MB. Close the game before extracting. Extract it again after updating Vesper.</span>
 </div>
 </div>
 </section>

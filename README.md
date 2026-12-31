@@ -67,6 +67,7 @@ Optional extras, extracted on top the same way:
 - [Icon pack](vesper/Vesper-icons.zip) (51 MB): high-resolution spell and item icons, as in the screenshots. Needed only once.
 - [XP bars](vesper/Vesper-xp-bars.zip) (74 KB): experience and AA experience on the player window, in place of the bandolier slots.
 - [Framed hotbars](vesper/Vesper-framed-hotbars.zip) (6 KB): a dark background and gold frame on every hotbar.
+- [Target ring](vesper/Vesper-target-ring.zip) (6 MB): an ornamental ring under your target, in its con colour.
 
 | Inventory | Player and pet | Spell bar |
 | --- | --- | --- |
